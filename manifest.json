@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Etherscan Verified Contracts Scraper",
+  "version": "1.0",
+  "description": "Periodically scrapes new verified contracts from Etherscan and sends them to an API.",
+  "permissions": ["tabs", "storage", "alarms"],
+  "host_permissions": [
+    "https://etherscan.io/contractsVerified",
+    "https://sepolia.etherscan.io/contractsVerified",
+    "http://*:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://etherscan.io/contractsVerified",
+        "https://sepolia.etherscan.io/contractsVerified"
+      ],
+      "js": ["content-script.js"]
+    }
+  ]
+}
